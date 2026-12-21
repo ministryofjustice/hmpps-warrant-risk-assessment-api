@@ -26,7 +26,7 @@ data class WarrantRiskAssessmentEntity(
   var crn: String,
   var nationalInsuranceNumber: String? = null,
   var titleAndFullName: String? = null,
-  var dateOfLetter: LocalDate? = null,
+  var dateOfForm: LocalDate? = null,
   var sheetSentBy: String? = null,
   var telephoneNumber: String? = null,
   var mobileNumber: String? = null,
@@ -34,13 +34,12 @@ data class WarrantRiskAssessmentEntity(
   var lastHomeVisitDate: LocalDate? = null,
   var signature: String? = null,
   var responsibleOfficerFullName: String? = null,
-  var responsibleOfficerTelephoneNumer: String? = null,
+  var responsibleOfficerTelephoneNumber: String? = null,
   var completedDate: ZonedDateTime? = null,
   @OneToOne(cascade = [CascadeType.ALL], orphanRemoval = true)
   @JoinColumn(name = "postal_address_id", unique = true)
   var postalAddressEntity: AddressEntity? = null,
   var dateOfBirth: LocalDate? = null,
-  var prisonNumber: String? = null,
   var probationArea: String? = null,
   var riskToPublicLevel: String? = null,
   var riskToEnforcementOfficers: String? = null,
