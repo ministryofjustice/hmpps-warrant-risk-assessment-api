@@ -61,8 +61,8 @@ class WarrantRiskAssessmentCrudTests : IntegrationTestBase() {
       signAndSendSaved = false,
       riskAssessmentSaved = true,
       riskSummarySaved = false,
-      prisonNumber = "123456",
-      dateOfLetter = LocalDate.now(),
+      dateOfForm = LocalDate.of(2026, 1, 2),
+      responsibleOfficerTelephoneNumber = "01911234567",
       telephoneNumber = "01911234560",
       signature = "testsignature",
       nationalInsuranceNumber = "A123",
@@ -105,6 +105,9 @@ class WarrantRiskAssessmentCrudTests : IntegrationTestBase() {
 
     val updatedWarrantRiskAssessment = warrantRiskAssessmentRepository.findByCrn("X000002").single()
     assertThat(updatedWarrantRiskAssessment.crn).isEqualTo("X000002")
+    assertThat(updatedWarrantRiskAssessment.sheetSentBy).isEqualTo("Joe Bloggs")
+    assertThat(updatedWarrantRiskAssessment.dateOfForm).isEqualTo(LocalDate.of(2026, 1, 2))
+    assertThat(updatedWarrantRiskAssessment.responsibleOfficerTelephoneNumber).isEqualTo("01911234567")
     assertThat(updatedWarrantRiskAssessment.reviewEvent).isEqualTo("Merge")
     assertThat(updatedWarrantRiskAssessment.nationalInsuranceNumber).isEqualTo("A123")
     assertThat(updatedWarrantRiskAssessment.basicDetailsSaved).isEqualTo(true)
@@ -145,8 +148,7 @@ class WarrantRiskAssessmentCrudTests : IntegrationTestBase() {
       signAndSendSaved = false,
       riskAssessmentSaved = true,
       riskSummarySaved = false,
-      prisonNumber = "123456",
-      dateOfLetter = LocalDate.now(),
+      dateOfForm = LocalDate.now(),
       telephoneNumber = "01911234560",
       signature = "testsignature",
       nationalInsuranceNumber = "A123",
